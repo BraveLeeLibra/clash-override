@@ -107,6 +107,14 @@ rules:
   - DOMAIN-KEYWORD,jrkan,🇹🇼 台湾节点
   - DOMAIN-KEYWORD,swjrzx,🇹🇼 台湾节点
   - DOMAIN-KEYWORD,jumpzz,🇹🇼 台湾节点
+  # 播放器页 + 视频流（流媒体域名由页面脚本做「主域名字符反转」混淆，且会轮换）
+  # 链路：play.jgdhds.com / play.sportsteam368.com → /play/355.html → demo.songzenet.com/msss.html → hdl3.bhswh.com(m3u8) → hdl3.zrcpv.com(ts分片)
+  - DOMAIN-KEYWORD,jgdhds,🇹🇼 台湾节点
+  - DOMAIN-KEYWORD,sportsteam,🇹🇼 台湾节点
+  - DOMAIN-SUFFIX,bhswh.com,🇹🇼 台湾节点
+  - DOMAIN-SUFFIX,zrcpv.com,🇹🇼 台湾节点
+  - DOMAIN-SUFFIX,hwshb.com,🇹🇼 台湾节点
+  - DOMAIN-SUFFIX,songzenet.com,🇹🇼 台湾节点
   - AND,((RULE-SET,cn!_domain),(DST-PORT,443),(NETWORK,UDP)),REJECT
   - RULE-SET,private_ip,DIRECT,no-resolve
   - RULE-SET,private_domain,DIRECT

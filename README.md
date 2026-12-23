@@ -15,6 +15,12 @@
    - `DOMAIN-KEYWORD,jrkan,🇹🇼 台湾节点`
    - `DOMAIN-KEYWORD,swjrzx,🇹🇼 台湾节点`
    - `DOMAIN-KEYWORD,jumpzz,🇹🇼 台湾节点`
+   - `DOMAIN-KEYWORD,jgdhds,🇹🇼 台湾节点`（播放器页 play.jgdhds.com）
+   - `DOMAIN-KEYWORD,sportsteam,🇹🇼 台湾节点`（播放器页 play.sportsteam368.com）
+   - `DOMAIN-SUFFIX,bhswh.com,🇹🇼 台湾节点`（入口 m3u8：hdl3.bhswh.com）
+   - `DOMAIN-SUFFIX,zrcpv.com,🇹🇼 台湾节点`（分片 m3u8/ts：hdl3.zrcpv.com）
+   - `DOMAIN-SUFFIX,hwshb.com,🇹🇼 台湾节点`（页面里出现的反转混淆名）
+   - `DOMAIN-SUFFIX,songzenet.com,🇹🇼 台湾节点`（播放器皮肤 demo.songzenet.com）
 
 ## 实测记录（2026-12-23）
 
@@ -23,6 +29,14 @@
 - 美国节点（含当前默认的 Los Angeles）访问 `3.swjrzx.com`、`www.jrs39.com`、`m.jrs33.com` 均返回 **403**
 - 台湾节点 20 个里 18 个返回 **200**（`台湾D6`、`台湾三期1移动优化` 超时）
 - 香港节点大部分 200，少数 403；日本节点多为超时
+
+### 播放链路（第二轮实测）
+
+`play.jgdhds.com` / `play.sportsteam368.com` → `/play/355.html` → `demo.songzenet.com/msss.html` → `hdl3.bhswh.com`（入口 m3u8）→ `hdl3.zrcpv.com`（子列表 + ts 分片）
+
+- 页面里的 `hdl3.hwshb.com` 是**假的**：`msss.html` 的 `restoreStreamUrl()` 会把主域名的第二个 label 反转（`hwshb` → `bhswh`），真实域名是 `hdl3.bhswh.com`，直接解析 `hwshb.com` 是 NXDOMAIN
+- 播放页 `play.sportsteam368.com`：台湾/香港/日本节点 200，**新加坡/美国节点 403**
+- 流媒体 `hdl3.bhswh.com`、`hdl3.zrcpv.com`、`demo.songzenet.com`：测试过的节点（台/港/新/美/日）都 200，不挑节点
 
 ## 订阅地址
 
