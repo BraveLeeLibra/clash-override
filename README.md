@@ -10,9 +10,19 @@
    - `♻️ 台湾自动`（url-test，tolerance 20，interval 300）
    - 筛选正则：`(?=.*(台湾|台|TW|(?i)Taiwan))^((?!(港|日|韩|新|深|美)).)*$`
 2. **所有 select 分组的候选列表**里，紧跟美国条目后加入了台湾的三个分组（`🚀 默认代理`、`🐟 漏网之鱼` 等 14 个分组）。
-3. **rules 顶部**新增看球站点分流（可自行增删）：
-   - `DOMAIN-SUFFIX,jrs04.com,🇹🇼 台湾节点`
-   - `DOMAIN-SUFFIX,swjrzx.com,🇹🇼 台湾节点`
+3. **rules 顶部**新增看球站点分流（JRS / JRKAN 直播，域名会轮换，用关键字匹配）：
+   - `DOMAIN-KEYWORD,jrs,🇹🇼 台湾节点`
+   - `DOMAIN-KEYWORD,jrkan,🇹🇼 台湾节点`
+   - `DOMAIN-KEYWORD,swjrzx,🇹🇼 台湾节点`
+   - `DOMAIN-KEYWORD,jumpzz,🇹🇼 台湾节点`
+
+## 实测记录（2026-12-23）
+
+访问链路：`www.jrs04.com` → 加载 `gn{月日}.jumpzz.asia` 的脚本 → 跳到 `3.swjrzx.com`（字节海外 CDN）→ 页面再加载 `im-imgs-bucket.oss-accelerate.aliyuncs.com/mm.js` 做域名轮换（jrs01/03/10/15/21/23/33/39/52、jrkan77/365/2022/2023、jrsbxj、m.jrs33 等）。
+
+- 美国节点（含当前默认的 Los Angeles）访问 `3.swjrzx.com`、`www.jrs39.com`、`m.jrs33.com` 均返回 **403**
+- 台湾节点 20 个里 18 个返回 **200**（`台湾D6`、`台湾三期1移动优化` 超时）
+- 香港节点大部分 200，少数 403；日本节点多为超时
 
 ## 订阅地址
 
@@ -25,4 +35,4 @@ https://gh-proxy.com/https://raw.githubusercontent.com/BraveLeeLibra/clash-overr
 ## 注意
 
 - 台湾分组依赖节点名里带「台湾 / 台 / TW / Taiwan」；换机场后如果节点命名不同，改 `filter` 关键字即可。
-- 规则里的域名基于 2026-12-23 实测：`www.jrs04.com` 会加载 `gn{月日}.jumpzz.asia` 的脚本，再跳转到 `3.swjrzx.com`；后者是字节海外 CDN，对部分机房 IP 返回 403。
+- `DOMAIN-KEYWORD,jrs` 匹配范围较宽（任何含 jrs 的域名都会走台湾），如果发现误伤可以改成更精确的 `DOMAIN-SUFFIX` 列表。
