@@ -102,6 +102,8 @@ proxy-groups:
 
 # 规则匹配
 rules:
+  # NameSilo 域名注册：走默认代理
+  - DOMAIN-SUFFIX,namesilo.com,🚀 默认代理
   # 看球站点（JRS / JRKAN 直播）：域名会轮换（jrs01~jrs52、jrkan77/365/2022/2023、swjrzx、jumpzz 等），统一走台湾分组
   - DOMAIN-KEYWORD,jrs,🇹🇼 台湾节点
   - DOMAIN-KEYWORD,jrkan,🇹🇼 台湾节点
